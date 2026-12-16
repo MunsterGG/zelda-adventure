@@ -233,6 +233,7 @@ export function drawBoulder(ctx, o, time) {
 }
 
 /* ----------------------------- signs ------------------------------ */
+
 export function drawSign(ctx, o) {
   const x = Math.round(o.x), y = Math.round(o.y);
   shadow(ctx, x, y - 1, 9, 2.5, 0.28);
@@ -253,6 +254,7 @@ export function drawSign(ctx, o) {
 }
 
 /* ----------------------------- chests ----------------------------- */
+
 export function drawChest(ctx, o, time) {
   const x = Math.round(o.x), y = Math.round(o.y);
   const ol = '#2a1a1b';
@@ -335,6 +337,7 @@ export function drawChest(ctx, o, time) {
 }
 
 /* ----------------------------- pots ------------------------------- */
+
 export function drawPot(ctx, o) {
   const x = Math.round(o.x), y = Math.round(o.y);
   if (o.broken) {
@@ -361,6 +364,7 @@ export function drawPot(ctx, o) {
 }
 
 /* ----------------------------- lamps ------------------------------ */
+
 export function drawLamp(ctx, o, time) {
   const x = Math.round(o.x), y = Math.round(o.y);
   const pulse = 0.5 + 0.5 * Math.sin(time * 2.4 + (o.seed || 0));

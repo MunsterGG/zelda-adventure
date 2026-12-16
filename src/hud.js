@@ -46,6 +46,18 @@ function miniKey(ctx, x, y) {
   rect(ctx, x + 6, y + 1, 2, 2, '#c99338');
 }
 
+function miniHeart(ctx, x, y) {
+  // 9x8 filled heart centered on x,y
+  const rows = ['..##.##..', '.#######.', '#########', '#########', '.#######.', '..#####..', '...###...', '....#....'];
+  for (let r = 0; r < rows.length; r++) {
+    for (let c = 0; c < rows[r].length; c++) {
+      if (rows[r][c] !== '#') continue;
+      const col = (r === 1 && c <= 3) || (r === 2 && c <= 2) ? '#ff9b86' : r >= 5 ? '#a92a3e' : '#e64952';
+      rect(ctx, x - 5 + c, y - 4 + r, 1, 1, col);
+    }
+  }
+}
+
 function miniBannerIcon(ctx, icon, x, y, time) {
   if (icon === 'shard') {
     disc(ctx, x, y, 9, 'rgba(255,190,90,0.16)');

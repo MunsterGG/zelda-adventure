@@ -188,7 +188,7 @@ export function drawHouse(ctx, o, time) {
     rect(ctx, cx - 4, cy - 11, 3, 18, '#a8a298');
     rect(ctx, cx + 1, cy - 7, 3, 4, '#6b655f');
     rect(ctx, cx - 6, cy - 14, 12, 4, ol);
-    rect(ctx, cx - 5, cy -13, 10, 2, '#b5afa3');
+    rect(ctx, cx - 5, cy - 13, 10, 2, '#b5afa3');
     rect(ctx, cx - 3, cy - 11, 6, 2, '#2a2320');
     rect(ctx, cx - 2, cy - 12, 2, 1, '#d8d2c6');
   }
@@ -576,7 +576,7 @@ export function drawVault(ctx, o, time) {
   rect(ctx, x - 49, y - 75, 3, 2, mossHi);
   oval(ctx, x + 42, y - 59, 7, 4, mossDk);
   rect(ctx, x + 39, y - 61, 8, 2, moss);
-  rect(ctx, x - 53, y - 66, 2, 14, deep);
+  rect(ctx, x - 53, y - 66, 2, 14, mossDk);
   rect(ctx, x - 53, y - 54, 1, 8, moss);
   rect(ctx, x + 51, y - 46, 2, 10, mossDk);
   rect(ctx, x + 51, y - 38, 1, 5, moss);

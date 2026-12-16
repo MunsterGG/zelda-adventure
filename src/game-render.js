@@ -256,7 +256,7 @@ export function renderGame(ctx, game) {
   ctx.globalCompositeOperation = 'source-over';
   if (game.mode === 'title') {
     if (!game._backdrop) game._backdrop = createTitleBackdrop();
-    drawTitleScreen(ctx, game._backdrop, { game: game, menuIndex: game.menuIndex }, game.time);
+    drawTitleScreen(ctx, game._backdrop, { saveExists: !!game.loadSave(), menuIndex: game.menuIndex }, game.time);
     const fa = fadeAlpha(game);
     if (fa > 0.001) drawFade(ctx, fa);
     return;

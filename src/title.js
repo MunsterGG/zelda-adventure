@@ -320,7 +320,7 @@ export function drawTitleScreen(ctx, backdrop, data, time) {
   const opts = getTitleOptions(!!data.saveExists);
   const idx = Math.max(0, Math.min(data.menuIndex || 0, opts.length - 1));
   ctx.fillStyle = 'rgba(7, 16, 20, 0.55)';
-  ctx.fillRect(86, opts[0].y - 5, 212, opts[opts.length - 1].y + opts[opts.length - 1].h + 9 - (opts[0].y - 5));
+  ctx.fillRect(86, opts[0].y - 5, 212, opts[opts.length - 1].y + opts[0].h + 9 - (opts[0].y - 5));
   for (let i = 0; i < opts.length; i++) {
     const o = opts[i];
     const sel = i === idx;
@@ -348,7 +348,7 @@ export function drawTitleScreen(ctx, backdrop, data, time) {
   // prompt
   const prompt = opts.length > 1 ? 'ARROWS TO CHOOSE  -  ENTER OR TAP' : 'ENTER OR TAP TO BEGIN';
   const blink = 0.55 + 0.45 * Math.sin(time * 3.2);
-  const py = opts[opts.length - 1].y + opts[opts.length - 1].h + (opts.length > 1 ? 6 : 10);
+  const py = opts[opts.length - 1].y + opts[0].h + (opts.length > 1 ? 6 : 10);
   const pw = textWidth(prompt, 1) + 16;
   ctx.fillStyle = `rgba(8,16,20,${0.35 + blink * 0.2})`;
   ctx.fillRect(194 - pw / 2, py - 2, pw, 11);
