@@ -1,0 +1,93 @@
+name: Sync project files
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/emberleaf-sync.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Patch project files
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+
+          def patch(path, pairs):
+              p = pathlib.Path(path)
+              t = p.read_text(encoding='utf-8')
+              for old, new, cnt in pairs:
+                  n = t.count(old)
+                  if n != cnt:
+                      print('FAIL', path, repr(old[:60]), 'expected', cnt, 'got', n)
+                      sys.exit(1)
+                  t = t.replace(old, new)
+              p.write_text(t, encoding='utf-8')
+              print('patched', path)
+
+          patch('package-lock.json', [
+              ('"integrity": "sha512-aNfS9bXxVv2bvr4t0P2mZ4l3nQyQ0R9H8T1vJmCqO2eCb0m2eUDhQ0lJ5aQxI0pL8oV6gQSLm9hHnXfRqF0g=="',
+               '"integrity": "sha512-fF96T6KsBo/pkQI950FARU9apGNTSlZGsv1jZBAlcLL1MLjLNIWPBkj5NlSz8aAzYKg+eNqknrUJ24QBybeR5A=="', 1),
+              ('"funding": {\n        "type": "github",\n        "url": "https://github.com/sponsors/SuperchupuDev"\n      },',
+               '"funding": {\n        "url": "https://github.com/sponsors/SuperchupuDev"\n      },', 1),
+          ])
+
+          patch('src/game-render.js', [
+              ('{ game: game, menuIndex: game.menuIndex }',
+               '{ saveExists: !!game.loadSave(), menuIndex: game.menuIndex }', 1),
+          ])
+
+          old_hud = "  rect(ctx, x + 6, y + 1, 2, 2, '#c99338');\n}\n\nfunction miniBannerIcon"
+          new_hud = (
+              "  rect(ctx, x + 6, y + 1, 2, 2, '#c99338');\n}\n\n"
+              "function miniHeart(ctx, x, y) {\n"
+              "  // 9x8 filled heart centered on x,y\n"
+              "  const rows = ['..##.##..', '.#######.', '#########', '#########', '.#######.', '..#####..', '...###...', '....#....'];\n"
+              "  for (let r = 0; r < rows.length; r++) {\n"
+              "    for (let c = 0; c < rows[r].length; c++) {\n"
+              "      if (rows[r][c] !== '#') continue;\n"
+              "      const col = (r === 1 && c <= 3) || (r === 2 && c <= 2) ? '#ff9b86' : r >= 5 ? '#a92a3e' : '#e64952';\n"
+              "      rect(ctx, x - 5 + c, y - 4 + r, 1, 1, col);\n"
+              "    }\n"
+              "  }\n"
+              "}\n\n"
+              "function miniBannerIcon"
+          )
+          patch('src/hud.js', [(old_hud, new_hud, 1)])
+
+          patch('src/scenery-nature.js', [
+              ('/* ----------------------------- signs ------------------------------ */\nexport function drawSign',
+               '/* ----------------------------- signs ------------------------------ */\n\nexport function drawSign', 1),
+              ('/* ----------------------------- chests ----------------------------- */\nexport function drawChest',
+               '/* ----------------------------- chests ----------------------------- */\n\nexport function drawChest', 1),
+              ('/* ----------------------------- pots ------------------------------- */\nexport function drawPot',
+               '/* ----------------------------- pots ------------------------------- */\n\nexport function drawPot', 1),
+              ('/* ----------------------------- lamps ------------------------------ */\nexport function drawLamp',
+               '/* ----------------------------- lamps ------------------------------ */\n\nexport function drawLamp', 1),
+          ])
+
+          patch('src/scenery-village.js', [
+              ("rect(ctx, cx - 5, cy -13, 10, 2, '#b5afa3');", "rect(ctx, cx - 5, cy - 13, 10, 2, '#b5afa3');", 1),
+              ('rect(ctx, x - 53, y - 66, 2, 14, deep);', 'rect(ctx, x - 53, y - 66, 2, 14, mossDk);', 1),
+          ])
+
+          patch('src/title.js', [
+              ('opts[opts.length - 1].y + opts[opts.length - 1].h',
+               'opts[opts.length - 1].y + opts[0].h', 2),
+          ])
+
+          print('ALL PATCHES APPLIED')
+          PY
+      - name: Remove workflow and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -r .github
+          git add -A
+          git commit -m "Match project files exactly to the workspace build"
+          git push
