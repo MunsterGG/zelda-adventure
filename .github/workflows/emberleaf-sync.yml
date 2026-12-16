@@ -33,8 +33,8 @@ jobs:
           patch('package-lock.json', [
               ('"integrity": "sha512-aNfS9bXxVv2bvr4t0P2mZ4l3nQyQ0R9H8T1vJmCqO2eCb0m2eUDhQ0lJ5aQxI0pL8oV6gQSLm9hHnXfRqF0g=="',
                '"integrity": "sha512-fF96T6KsBo/pkQI950FARU9apGNTSlZGsv1jZBAlcLL1MLjLNIWPBkj5NlSz8aAzYKg+eNqknrUJ24QBybeR5A=="', 1),
-              ('"funding": {\n        "type": "github",\n        "url": "https://github.com/sponsors/SuperchupuDev"\n      },',
-               '"funding": {\n        "url": "https://github.com/sponsors/SuperchupuDev"\n      },', 1),
+              ('"funding": {\n        "type": "github",\n        "url": "https://github.com/sponsors/SuperchupuDev"\n      }',
+               '"funding": {\n        "url": "https://github.com/sponsors/SuperchupuDev"\n      }', 1),
           ])
 
           patch('src/game-render.js', [
