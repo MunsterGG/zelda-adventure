@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1420" />
+    <meta name="description" content="Emberleaf: a small top-down pixel adventure in the Hollow Vale." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102024'/%3E%3Crect x='8' y='8' width='16' height='16' rx='3' transform='rotate(45 16 16)' fill='%23ffc46b'/%3E%3C/svg%3E" />
+    <title>Emberleaf — A Top-Down Pixel Adventure</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Emberleaf</h1>
+            <p>A small adventure in the Hollow Vale</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="sound-btn" class="chip" type="button" aria-pressed="true">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-label">Sound on</span>
+          </button>
+          <button id="pause-btn" class="chip" type="button" aria-pressed="false" disabled>
+            <span class="chip-label">Pause</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div class="frame">
+          <canvas id="game" width="384" height="216" tabindex="0" aria-label="Emberleaf game screen"></canvas>
+        </div>
+
+        <div class="hints" aria-label="Keyboard controls">
+          <span><kbd>WASD</kbd> <em>/</em> <kbd>Arrows</kbd> Move</span>
+          <span><kbd>Z</kbd> <em>/</em> <kbd>Space</kbd> Sword</span>
+          <span><kbd>X</kbd> <em>/</em> <kbd>Shift</kbd> Dash</span>
+          <span><kbd>E</kbd> <em>/</em> <kbd>Enter</kbd> Talk / Read</span>
+          <span><kbd>Esc</kbd> Pause</span>
+          <span><kbd>M</kbd> Mute</span>
+        </div>
+
+        <div class="touch" aria-label="Touch controls">
+          <div class="dpad">
+            <button class="pad-btn dpad-up" type="button" data-action="up" aria-label="Move up">&#9650;</button>
+            <button class="pad-btn dpad-left" type="button" data-action="left" aria-label="Move left">&#9664;</button>
+            <span class="dpad-center" aria-hidden="true"></span>
+            <button class="pad-btn dpad-right" type="button" data-action="right" aria-label="Move right">&#9654;</button>
+            <button class="pad-btn dpad-down" type="button" data-action="down" aria-label="Move down">&#9660;</button>
+          </div>
+          <div class="pad-actions">
+            <button class="pad-btn act talk" type="button" data-action="interact" aria-label="Talk or interact"><span>Talk</span><small>E</small></button>
+            <button class="pad-btn act sword" type="button" data-action="attack" aria-label="Sword"><span>Sword</span><small>Z</small></button>
+            <button class="pad-btn act pause" type="button" data-pause aria-label="Pause"><span>II</span></button>
+            <button class="pad-btn act dash" type="button" data-action="dash" aria-label="Dash"><span>Dash</span><small>X</small></button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="foot">A sandbox adventure. The rest of the story is yet to be written.</footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
